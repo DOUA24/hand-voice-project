@@ -1,0 +1,147 @@
+/* Dark overlay to match Home background */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 4, 24, 0.8);  /* similar to hero background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Container (card) already defined by you, just minor tweaks if you want */
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  background: #060b2a;              /* dark card to match hero */
+  width: 420px;
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+}
+
+/* Close button in top-right */
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.text {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.underline {
+  width: 60px;
+  height: 4px;
+  background: #4da8ff;             /* blue accent like hero */
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* Inputs */
+.inputs {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  background: rgba(10, 20, 60, 0.9);
+  padding: 12px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.input img {
+  width: 22px;
+  margin-right: 12px;
+}
+
+.input input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+/* Forgot password */
+.forgot-password {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #a0a0c0;
+}
+
+.forgot-password span {
+  color: #4da8ff;
+  cursor: pointer;
+}
+
+/* Buttons */
+.submit-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 10px;
+}
+
+.submit {
+  flex: 1;
+  padding: 12px;
+  background: linear-gradient(135deg, #4da8ff, #8f7bff);
+  color: white;
+  text-align: center;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.submit:hover {
+  opacity: 0.95;
+}
+
+.gray {
+  background: #eaeaea;
+  color: #676767;
+}
+.signup-link {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #b5c7ff;
+  text-align: center;
+}
+
+.signup-link span {
+  color: #5aa9ff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.signup-link span:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,111 @@
+
+:root {
+  --bg-dark: #020824;
+  --bg-light: #1e3c72;
+  --accent: #4da8ff;
+  --text-main: #ffffff;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 24px 60px;
+  background: radial-gradient(circle at top, #1e3c72 0%, #020824 55%, #000000 100%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* top nav */
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hero-nav nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 19px;
+  backdrop-filter: blur(16px);
+  background: transparent;
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.btn-signin {
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 18px;
+  border: none;
+  background: linear-gradient(135deg, #4da8ff, #8f7bff);
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* center content */
+.hero-content {
+  position: relative;
+  margin-top: 80px;
+  text-align: center;
+}
+
+
+/* glowing concentric shapes */
+.hero-orbit {
+  position: relative;
+  width: 620px;
+  max-width: 100%;
+  margin: 0 auto;
+  margin-top: 200px;
+  padding: 60px;
+  border-radius: 260px;
+  background: radial-gradient(circle, rgba(123, 186, 255, 0.4), transparent 70%);
+  box-shadow: 0 0 160px rgba(77, 168, 255, 0.7);
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-orbit::after {
+  inset: 40px;
+  opacity: 0.6;
+}
+
+/* main button */
+.btn-primary {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 18px 32px;
+  border-radius: 999px;
+  border: none;
+  background: radial-gradient(circle at top left, #4da8ff, #020824);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}

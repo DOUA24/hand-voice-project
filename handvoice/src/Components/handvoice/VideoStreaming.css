@@ -1,0 +1,317 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.vs-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e3c72 0%, #020824 55%, #000000 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  padding: 24px 80px 80px 40px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.vs-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(77, 168, 255, 0.5), transparent);
+  z-index: 1;
+}
+
+.vs-header {
+  margin-bottom: 20px;
+  padding-top: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.vs-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vs-header p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Main layout */
+.vs-main {
+  display: flex;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Video card */
+.vs-video-card {
+  flex: none;               
+  width: 640px;             
+  max-width: 90%;            
+  margin: 0 auto;            
+  background: rgba(3, 8, 40, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(77, 168, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.vs-video-card:hover {
+  box-shadow: 
+    0 35px 60px -12px rgba(77, 168, 255, 0.2),
+    0 0 0 1px rgba(77, 168, 255, 0.3);
+}
+
+.vs-video-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: linear-gradient(90deg, rgba(22, 40, 90, 0.95), rgba(10, 20, 60, 0.95));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+
+.dot.green.live {
+  animation: pulse-fast 1s infinite;
+}
+
+.vs-status {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.03em;
+}
+
+.vs-video-area {
+  position: relative;
+  background: radial-gradient(circle at center, rgba(27, 58, 112, 0.9) 0%, #030922 70%);
+  height: 410px;  
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  border: 1px solid rgba(77, 168, 255, 0.2);
+}
+
+.vs-video-stream {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Remplit bien la zone sans déformation */
+  display: block;
+  transition: opacity 0.3s ease;
+  border-radius: 24px;
+}
+
+.vs-video-placeholder {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  padding: 24px 32px;
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+.vs-controls {
+  display: flex;
+  gap: 12px;
+  padding: 20px 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.vs-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vs-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.vs-btn:hover::before {
+  left: 100%;
+}
+
+.vs-btn.primary {
+  background: linear-gradient(135deg, #4da8ff, #8f7bff);
+  box-shadow: 0 8px 25px rgba(77, 168, 255, 0.4);
+  color: white;
+}
+
+.vs-btn.primary.active {
+  background: linear-gradient(135deg, #3b82f6, #7c3aed);
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+.vs-btn.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.vs-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.vs-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Side panel */
+.vs-side-panel {
+  flex: 1;
+  background: rgba(4, 10, 45, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(77, 168, 255, 0.15);
+  height: fit-content;
+  max-height: 400px;
+}
+
+.vs-side-panel h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vs-detected-box {
+  background: rgba(10, 20, 60, 0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(77, 168, 255, 0.2);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.vs-detected-box:hover {
+  border-color: rgba(77, 168, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(77, 168, 255, 0.15);
+}
+
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #4da8ff;
+  text-shadow: 0 2px 10px rgba(77, 168, 255, 0.3);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes pulse-fast {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(40, 200, 64, 0.7);
+  }
+  70% { 
+    box-shadow: 0 0 0 8px rgba(40, 200, 64, 0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .vs-main {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .vs-side-panel {
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .vs-page {
+    padding: 20px;
+  }
+  
+  .vs-video-card {
+    width: 90%;       
+  }
+
+  .vs-video-area {
+    height: 280px;    
+  }
+  
+  .vs-header h1 {
+    font-size: 28px;
+  }
+  
+  .vs-controls {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,199 @@
+
+.hero-section {
+  min-height: 100vh;
+  padding: 24px 60px;  /* 👈 Matches Home.css */
+  background: radial-gradient(circle at top, #1e3c72 0%, #020824 55%, #000000 100%); 
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  position: relative;
+  overflow: hidden;
+  
+ 
+}
+.background-container,
+.gradient-orb,
+.particles-container,
+.particle,
+.grid-overlay {
+  pointer-events: none;  /* 👈 Allows clicks to pass through */
+}
+
+/* Background container */
+.background-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Gradient orbs - matches Home orbit style */
+.gradient-orb {
+  position: absolute;
+  width: 384px;
+  height: 384px;
+  border-radius: 50%;
+  filter: blur(64px);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.orb-1 {
+  top: 0;
+  left: 25%;
+  background-color: rgba(77, 168, 255, 0.3);  /* 👈 Matches --accent */
+}
+
+.orb-2 {
+  bottom: 0;
+  right: 25%;
+  background-color: rgba(143, 123, 255, 0.2);
+  animation-duration: 6s;
+  animation-delay: 1s;
+}
+
+/* Floating particles */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);  /* 👈 Uses your CSS variable */
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Hero content - matches Home.css */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center; 
+   margin-top: 80px; 
+}
+
+/* Hero tag */
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: rgba(77, 168, 255, 0.1);  /* 👈 Matches --accent */
+  border: 1px solid rgba(77, 168, 255, 0.2);
+  backdrop-filter: blur(8px);
+  margin-bottom: 2rem;
+  animation: fade-in 0.6s ease-out;
+}
+
+.tag-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.tag-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+.hero-title {
+  font-size: 42px;  
+  line-height: 1.2; 
+  margin-bottom: 60px;  
+  background: linear-gradient(to right, #ffffff, rgba(219, 234, 254, 0.8), rgba(233, 213, 255, 0.6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle */
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+  line-height: 1.75;
+}
+
+/* Feature pills */
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);  
+}
+
+.feature-pill:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+
+.pill-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.icon-blue { background-color: rgba(77, 168, 255, 0.2); }
+.icon-purple { background-color: rgba(143, 123, 255, 0.2); }
+
+.icon-svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.pill-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
